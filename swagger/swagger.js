@@ -15,7 +15,20 @@ const options = {
         description: 'Development server'
       }
     ],
+    security: [
+      {
+        bearerAuth: []
+      }
+    ],
     components: {
+      securitySchemes: {
+        bearerAuth: {
+          type: 'http',
+          scheme: 'bearer',
+          bearerFormat: 'JWT',
+          description: 'JWT Authorization header'
+        }
+      },
       schemas: {
         Author: {
           type: 'object',
